@@ -1,0 +1,36 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Splitter</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: url('BCKGRD1.webp') no-repeat center center fixed;
+            background-size: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        body.fade-in {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="home-container">
+        <div class="overlay">
+            <h1>Expense Splitter</h1>
+            <input type="text" id="event-name" placeholder="Enter Event Name">
+            <button onclick="startExpense()">Start</button>
+        </div>
+    </div>
+    <script>
+        window.addEventListener('load', () => {
+            document.body.classList.add('fade-in');
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

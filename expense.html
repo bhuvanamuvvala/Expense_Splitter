@@ -1,0 +1,119 @@
+<!-- expense.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Expense</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: url('BCKGRD2.webp') no-repeat center center fixed;
+            background-size: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        body.fade-in {
+            opacity: 1;
+        }
+        .log-entry {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .log-entry.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #log-list {
+            max-height: 150px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column-reverse;
+            padding: 0;
+        }
+        #log-list li {
+            list-style-type: none;
+            margin-bottom: 5px;
+            background: rgba(255,255,255,0.9);
+            padding: 5px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+        #log-list li:hover {
+            background: rgba(255,255,255,1);
+        }
+    </style>
+</head>
+<body>
+    <div class="expense-container">
+        <h2 id="event-title" class="center-heading"></h2>
+        <div class="input-section">
+            <h3>Add Members</h3>
+            <input type="text" id="new-member" placeholder="Enter Member Name">
+            <button onclick="addMember()">Add Member</button>
+            <div id="member-list"></div>
+
+            <h3>Add Expense</h3>
+            <label for="payer">Payer:</label>
+            <select id="payer"></select>
+            <input type="number" id="amount-paid" placeholder="Amount Paid">
+
+            <label>Select Beneficiaries:</label>
+            <div id="beneficiaries-list" class="horizontal-checkboxes"></div>
+
+            <label for="split-method">Split Method:</label>
+            <select id="split-method">
+                <option value="equal" selected>Equal Split</option>
+                <option value="custom">Custom Split</option>
+            </select>
+
+            <div id="custom-split-container" style="display:none;"></div>
+
+            <button onclick="addExpenseAndClearFields()">Add Expense</button>
+            <button class="reset-btn" onclick="resetAll()">Reset</button>
+        </div>
+
+        <div class="log-section">
+            <h3>Action Log</h3>
+            <ul id="log-list"></ul>
+        </div>
+
+        <button class="calculate-btn" onclick="calculateSplitAndShowBackground()">Calculate Split</button>
+        <div class="result-section">
+            <h3>Individual Balances</h3>
+            <ul id="balance-list"></ul>
+            <h3>Final Settlements</h3>
+            <ul id="result-list"></ul>
+        </div>
+    </div>
+    <script>
+        window.addEventListener('load', () => {
+            document.body.classList.add('fade-in');
+        });
+
+        const logList = document.getElementById('log-list');
+    const observer = new MutationObserver(mutations => {
+        mutations.forEach(mutation => {
+            mutation.addedNodes.forEach(node => {
+                if (node.nodeType === 1 && node.tagName === 'LI') {
+                    node.classList.add('log-entry');
+                    requestAnimationFrame(() => node.classList.add('show'));
+                }
+            });
+        });
+    });
+        observer.observe(logList, { childList: true });
+
+        function addExpenseAndClearFields() {
+            addExpense();
+            document.getElementById('amount-paid').value = "";
+            document.querySelectorAll('input[name="beneficiaries"]').forEach(cb => cb.checked = false);
+            document.getElementById('custom-split-container').innerHTML = "";
+            document.getElementById('split-method').value = "equal";
+            toggleCustomSplit();
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
